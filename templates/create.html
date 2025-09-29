@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Create Job{% endblock %}
+
+{% block content %}
+<style>
+    /* Create page styles */
+.create-wrapper {
+    max-width: 720px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(44,62,80,0.08);
+  }
+  
+  .create-wrapper h1 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #2c3e50;
+    font-size: 24px;
+  }
+  
+  .job-form .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 14px;
+  }
+  
+  .job-form label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #34495e;
+  }
+  
+  .input {
+    padding: 10px 12px;
+    border: 1px solid #dfe6ea;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  
+  .input:focus {
+    border-color: #1abc9c;
+    box-shadow: 0 0 0 4px rgba(26,188,156,0.06);
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    background: #1abc9c;
+    color: #fff;
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(26,188,156,0.18);
+  }
+  
+  /* make it responsive */
+  @media (max-width: 600px) {
+    .create-wrapper { margin: 18px; padding: 16px; }
+  }
+  
+</style>
+<div class="create-wrapper">
+    
+  <h1>Create New Job</h1>
+
+  <form method="POST" action="{{ url_for('create') }}" class="job-form">
+    <!-- لو بتستخدم Flask-WTF حط csrf_token -->
+    {% if form %}
+      {{ form.hidden_tag() }}
+      <div class="form-row">
+        {{ form.title.label }} {{ form.title(class="input") }}
+      </div>
+      <div class="form-row">
+        {{ form.company.label }} {{ form.company(class="input") }}
+      </div>
+      <div class="form-row">
+        {{ form.location.label }} {{ form.location(class="input") }}
+      </div>
+      <div class="form-row">
+        {{ form.submit(class="btn") }}
+      </div>
+    {% else %}
+      <!-- فورم بدون WTForms -->
+      <div class="form-row">
+        <label for="title">Job Title</label>
+        <input id="title" name="title" required maxlength="50" class="input" />
+      </div>
+      <div class="form-row">
+        <label for="company">Company</label>
+        <input id="company" name="company" required maxlength="50" class="input" />
+      </div>
+      <div class="form-row">
+        <label for="location">Location</label>
+        <input id="location" name="location" required maxlength="50" class="input" />
+      </div>
+      <div class="form-row">
+        <button type="submit" class="btn">Create Job</button>
+      </div>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}
